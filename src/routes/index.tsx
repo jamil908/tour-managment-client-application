@@ -1,5 +1,8 @@
 import App from "@/App";
-import About from "@/pages/about/About";
+import About from "@/pages/About";
+import LoginPage from "@/pages/Login";
+import SignUpPage from "@/pages/SignUp";
+
 import { createBrowserRouter } from "react-router";
 
 export const router = createBrowserRouter([
@@ -11,6 +14,15 @@ export const router = createBrowserRouter([
         Component: About,
         path: "about",
       },
+       {
+    Component:LoginPage,
+    path:"/login"
+  },
+    {
+    Component:SignUpPage,
+    path:"/signUp"
+  }
     ],
   },
+ 
 ]);
