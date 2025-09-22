@@ -2,6 +2,7 @@ import App from "@/App";
 import About from "@/pages/About";
 import LoginPage from "@/pages/Login";
 import SignUpPage from "@/pages/SignUp";
+import Verify from "@/pages/Verify";
 
 import { createBrowserRouter } from "react-router";
 
@@ -21,6 +22,10 @@ export const router = createBrowserRouter([
     {
     Component:SignUpPage,
     path:"/signUp"
+  },
+    {
+    Component:Verify,
+    path:"/verify"
   }
     ],
   },
