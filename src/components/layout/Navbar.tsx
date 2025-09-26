@@ -15,11 +15,15 @@ import { ModeToggle } from "./MoodToggler";
 import { Link } from "react-router";
 import { authApi, useLogoutMutation, useUserInfoQuery } from "@/redux/features/auth/auth.api";
 import { useAppDispatch } from "@/redux/hook";
+import Role from "@/constants/role";
 
 // Navigation links array to be used in both desktop and mobile menus
 const navigationLinks = [
-  { href: "/", label: "Home", active: true },
-  { href: "/about", label: "About" },
+  { href: "/", label: "Home", active: true ,role:"PUBLIC"},
+  { href: "/about", label: "About" ,role:"PUBLIC"},
+  { href: "/admin", label: "Dashboard" ,role:Role.admin},
+  { href: "/admin", label: "Dashboard" ,role:Role.superAdmin},
+  { href: "/user", label: "Dashboard" ,role:Role.user},
 
 ];
 export default function Navbar() {
@@ -79,14 +83,9 @@ export default function Navbar() {
                   {navigationLinks.map((link, index) => (
                     <NavigationMenuItem key={index} className="w-full">
                       <NavigationMenuLink asChild
-                       
-                        className="py-1.5"
-                       
-                      > <Link to={link.href}>{link.label}
-                      </Link>
-                       
+                        className="py-1.5" > 
+                        <Link to={link.href}>{link.label}</Link>
                       </NavigationMenuLink>
-                     
                     </NavigationMenuItem>
                   ))}
                 </NavigationMenuList>
@@ -101,19 +100,26 @@ export default function Navbar() {
             {/* Navigation menu */}
             <NavigationMenu className="max-md:hidden">
               <NavigationMenuList className="gap-2">
-                {navigationLinks.map((link, index) => (
-                  <NavigationMenuItem key={index}>
-                    <NavigationMenuLink
-                     asChild
-                      className="text-muted-foreground hover:text-primary py-1.5 font-medium"
-                    >
-                      <Link to={link.href}>{link.label}
-                      </Link>
-                       
-                      
-                    </NavigationMenuLink>
-                  </NavigationMenuItem>
-                ))}
+              {navigationLinks.map((link, index) => (
+                   <>
+                   {
+                    link.role === "PUBLIC" && ( <NavigationMenuItem key={index} className="w-full">
+                      <NavigationMenuLink asChild
+                        className="py-1.5" > 
+                        <Link to={link.href}>{link.label}</Link>
+                      </NavigationMenuLink>
+                    </NavigationMenuItem>)
+                   }
+                   {
+                    link.role === data?.data?.role && ( <NavigationMenuItem key={index} className="w-full">
+                      <NavigationMenuLink asChild
+                        className="py-1.5" > 
+                        <Link to={link.href}>{link.label}</Link>
+                      </NavigationMenuLink>
+                    </NavigationMenuItem>)
+                   }
+                   </>
+                  ))}
               </NavigationMenuList>
             </NavigationMenu>
           </div>
@@ -121,17 +127,34 @@ export default function Navbar() {
         {/* Right side */}
         <div className="flex items-center gap-2">
             <ModeToggle></ModeToggle>
-       {
-        data ? ( <>
+       {/* {
+        data ?
+         ( <>
         <Button>{data?.data?.name}</Button>
         <Button variant="outline" onClick={()=>{handleLogout()}}>logout</Button>
-        </> ):(  <> <Button asChild variant="ghost" size="sm" className="text-sm">
+        </> )
+        :
+        (  <> <Button asChild variant="ghost" size="sm" className="text-sm">
           <Link to="/signUp">signUp</Link>
           </Button>
           <Button asChild size="sm" className="text-sm">
           <Link to="/login">Login</Link>
           </Button></>)
-       }
+       } */}
+       {data?.data?.email && (
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              className="text-sm"
+            >
+              Logout
+            </Button>
+          )}
+          {!data?.data?.email && (
+            <Button asChild className="text-sm">
+              <Link to="/login">Login</Link>
+            </Button>
+          )}
         </div>
       </div>
     </header>

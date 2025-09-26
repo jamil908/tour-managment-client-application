@@ -27,8 +27,9 @@ export function LoginForm({
       const res = await login(data).unwrap();
       console.log(res);
       if(res.success){
-        toast.success("login successful")
         navigate("/")
+        toast.success("login successful")
+        
       }
     } catch (err) {
       console.error(err);

@@ -1,1 +1,1 @@
-export type {IsendOtp, ILogin, IResponse,T,Auth,IVerifyOtp} from './auth.type'
+export type {IsendOtp, ILogin, IResponse,T,Auth,IVerifyOtp,ISidebarItem,TRole} from './auth.type'
