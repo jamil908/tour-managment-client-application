@@ -9,6 +9,7 @@ import type { IResponse, IsendOtp, IVerifyOtp, T } from "@/types";
         method: "POST",
         data: userInfo,
       }),
+
     }),
     logout: builder.mutation({
       query: () => ({

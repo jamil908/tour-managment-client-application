@@ -1,22 +1,36 @@
-import { useGetTourTypeQuery } from '@/redux/features/tour/tour.api'
+import { useGetTourTypeQuery, useRemoveTourTypeMutation } from "@/redux/features/tour/tour.api";
 import {
   Table,
   TableBody,
-  
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Trash2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { AddTourTypeModal } from '@/components/module/admin/TourType/addTourTypeModal'
+} from "@/components/ui/table";
+import { Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { AddTourTypeModal } from "@/components/module/admin/TourType/addTourTypeModal";
+import { DeleteConfirmation } from "@/components/DeleteConfirmation";
+import { toast } from "sonner";
 
 const AddTourType = () => {
- const {data}=useGetTourTypeQuery(undefined)
- console.log(data)
+  const { data } = useGetTourTypeQuery(undefined);
+  const [removeTourType]=useRemoveTourTypeMutation()
+  const handleRemoveTourType = async (tourId: string) => {
+    const toastId = toast.loading("Removing...");
+    try {
+      const res = await removeTourType(tourId).unwrap();
+
+      if (res.success) {
+        toast.success("Removed", { id: toastId });
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+  console.log(data);
   return (
-   <div className="w-full max-w-7xl mx-auto px-5">
+    <div className="w-full max-w-7xl mx-auto px-5">
       <div className="flex justify-between my-8">
         <h1 className="text-xl font-semibold">Tour Types</h1>
         <AddTourTypeModal />
@@ -30,15 +44,17 @@ const AddTourType = () => {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {data?.data?.map((item: { name: string }) => (
+            {data?.data?.map((item: {_id:string, name: string }) => (
               <TableRow>
                 <TableCell className="font-medium w-full">
                   {item?.name}
                 </TableCell>
                 <TableCell>
-                  <Button size="sm">
-                    <Trash2 />
-                  </Button>
+                  <DeleteConfirmation onConfirm={()=>{handleRemoveTourType(item._id)}}>
+                   { <Button size="sm" >
+                      <Trash2 />
+                    </Button>}
+                  </DeleteConfirmation>
                 </TableCell>
               </TableRow>
             ))}
@@ -46,7 +62,7 @@ const AddTourType = () => {
         </Table>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default AddTourType
+export default AddTourType;

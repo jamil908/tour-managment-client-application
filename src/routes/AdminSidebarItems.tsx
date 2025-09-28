@@ -1,5 +1,5 @@
 import AddDivision from "@/pages/admin/AddDivision";
-import { AddTour } from "@/pages/admin/AddTour";
+import AddTour from "@/pages/admin/AddTour";
 import AddTourType from "@/pages/admin/AddTourType";
 
 import type { ISidebarItem } from "@/types";
@@ -18,21 +18,23 @@ export const AdminSidebarItems : ISidebarItem[]=[
           url: "/admin/analytics",
           component:Analytics
         },
-       {
-          title: " Add Tour ",
-          url: "/admin/add-tour",
-          component: AddTour
+       
+            {
+          title: "Add Division",
+          url: "/admin/add-divisions",
+          component: AddDivision
         },
        {
           title: " Add Tour Type",
           url: "/admin/add-tour-type",
           component: AddTourType
         },
-       {
-          title: "Add Division",
-          url: "/admin/add-divisions",
-          component: AddDivision
+        {
+          title: " Add Tour ",
+          url: "/admin/add-tour",
+          component: AddTour
         },
+   
       ],
     },
     {

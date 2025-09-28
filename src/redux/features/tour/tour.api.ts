@@ -2,6 +2,14 @@ import { baseApi } from "@/redux/baseApi";
 
  export const tourApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    addTour: builder.mutation({
+      query: (tourData) => ({
+        url: "/tour/create",
+        method: "POST",
+        data: tourData,
+      }),
+      invalidatesTags: ["TOUR"],
+    }),
     addTourType: builder.mutation({
       query: (tourTypeName) => ({
         url: "/tour/create-tour-type",
@@ -9,6 +17,13 @@ import { baseApi } from "@/redux/baseApi";
         data: tourTypeName,
       }),
       invalidatesTags:["TOUR"]
+    }),
+     removeTourType: builder.mutation({
+      query: (tourTypeId) => ({
+        url: `/tour/tour-types/${tourTypeId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["TOUR"],
     }),
    
     getTourType: builder.query({
@@ -22,4 +37,4 @@ import { baseApi } from "@/redux/baseApi";
   }),
 });
 
-export const {useAddTourTypeMutation,useGetTourTypeQuery} = tourApi
+export const {useAddTourTypeMutation,useGetTourTypeQuery,useRemoveTourTypeMutation,useAddTourMutation} = tourApi
